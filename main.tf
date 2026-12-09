@@ -26,5 +26,15 @@ resource "azurerm_api_management_logger" "api_management_loggers" {
       user_assigned_identity_client_id = eventhub.value.user_assigned_identity_client_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

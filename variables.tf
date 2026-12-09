@@ -18,6 +18,11 @@ Optional:
         - endpoint_uri (optional)
         - name (required)
         - user_assigned_identity_client_id (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +42,12 @@ EOT
       endpoint_uri                     = optional(string)
       name                             = string
       user_assigned_identity_client_id = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
