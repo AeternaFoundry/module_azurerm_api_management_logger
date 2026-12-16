@@ -101,6 +101,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_loggers : (
+        v.resource_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.resource_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_loggers : (
         v.eventhub == null || (can(regex("^[a-zA-Z0-9]([-._a-zA-Z0-9]{0,254}[a-zA-Z0-9])?$", v.eventhub.name)))
       )
     ])
@@ -152,8 +160,7 @@ EOT
         v.application_insights == null || (v.application_insights.identity_client_id == null || ((can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", v.application_insights.identity_client_id))) || (contains(["SystemAssigned"], v.application_insights.identity_client_id))))
       )
     ])
-    error_message = "any of: must be a valid UUID; must be one of: SystemAssigned"
+    error_message = "any of: must be a valid UUID; must be one of: \"SystemAssigned\""
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
